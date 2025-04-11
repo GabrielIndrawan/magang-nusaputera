@@ -1,0 +1,94 @@
+import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/about_text.dart';
+import 'package:aplikasi_smk_nusaputera_1/widgets/widgets.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
+
+class DescriptionPage extends StatefulWidget {
+  const DescriptionPage({super.key});
+
+  @override
+  State<DescriptionPage> createState() => _DescriptionPageState();
+}
+
+class _DescriptionPageState extends State<DescriptionPage> {
+
+  String selectedValue = "Tentang kami";
+
+  Widget getSelectedWidget(String selectedValue) {
+    switch (selectedValue) {
+      case "Tentang kami":
+        return AboutText();
+      case "Organisasi":
+        return Text("Organisasi");
+      case "Denah":
+        return Text("Denah");
+      case "Logo":
+        return Text("Logo");
+      default:
+        return AboutText();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(),
+      drawer: Drawer(
+        child: Column(
+          children: [
+            Container(
+              margin: EdgeInsets.symmetric(vertical: 10),
+              child: Text("Options" , style: TextStyle(color: Colors.blue, fontSize: 25),)
+            ),
+            CustomDrawerButton(text: "Description", function: (){
+              
+            }),
+            CustomDrawerButton(text: "Login admin", function: (){
+
+            },),
+            CustomDrawerButton(text: "About", function: (){
+              Navigator.pushReplacementNamed(context, "about");
+            },)
+          ],
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(15),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: DropdownButton2(
+                hint: Padding(
+                  padding: const EdgeInsets.only( top: 10, bottom: 10),
+                  child: Text(selectedValue, style: TextStyle(color: Colors.blue),),
+                ),
+                dropdownStyleData: DropdownStyleData(
+                  offset: Offset(0,0),
+                  maxHeight: 200,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                  ),
+                ),
+                items: ['Tentang kami','Organisasi','Denah','Logo'].map((item) {
+                  return DropdownMenuItem(
+                    value: item,
+                    child: Text(item, style: TextStyle(color: Colors.blue),),
+                  );
+                }).toList(),
+                onChanged: (context) {
+                  setState(() {
+                    selectedValue = context.toString();
+                    print(selectedValue);
+                  });
+                },
+              )
+            ),
+            getSelectedWidget(selectedValue)
+          ],
+        ),
+      ),
+    );
+  }
+}
