@@ -1,4 +1,5 @@
 import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/about_text.dart';
+import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/logo.dart';
 import 'package:aplikasi_smk_nusaputera_1/widgets/widgets.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +24,7 @@ class _DescriptionPageState extends State<DescriptionPage> {
       case "Denah":
         return Text("Denah");
       case "Logo":
-        return Text("Logo");
+        return Logo();
       default:
         return AboutText();
     }
@@ -58,11 +59,19 @@ class _DescriptionPageState extends State<DescriptionPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.only(bottom: 20),
               child: DropdownButton2(
+                underline: Container(),
                 hint: Padding(
                   padding: const EdgeInsets.only( top: 10, bottom: 10),
                   child: Text(selectedValue, style: TextStyle(color: Colors.blue),),
+                ),
+                buttonStyleData: ButtonStyleData(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: Colors.blue, width: 1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
                 dropdownStyleData: DropdownStyleData(
                   offset: Offset(0,0),
@@ -80,7 +89,6 @@ class _DescriptionPageState extends State<DescriptionPage> {
                 onChanged: (context) {
                   setState(() {
                     selectedValue = context.toString();
-                    print(selectedValue);
                   });
                 },
               )

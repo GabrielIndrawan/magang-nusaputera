@@ -5,11 +5,11 @@ class Logo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image(
-      image: const AssetImage("assets/images/logo.png"),
-      width: 100,
-      height: 100,
-      fit: BoxFit.cover,
+    return Expanded(
+      child: Image(
+        image: const AssetImage("assets/images/Arti.jpg"),
+        fit: BoxFit.fill,
+      ),
     );
   }
 }
