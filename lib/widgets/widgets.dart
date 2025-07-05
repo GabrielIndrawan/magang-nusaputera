@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
@@ -50,6 +51,79 @@ class CustomDrawerButton extends StatelessWidget {
         padding: EdgeInsets.only(left: 10, top: 15, bottom: 15),
         child: Text(text , style: TextStyle(color: Colors.blue),),
       )
+    );
+  }
+}
+
+// ignore: must_be_immutable
+class AnimatedOpacityWidget extends StatefulWidget {
+  const AnimatedOpacityWidget({
+    super.key,
+    required this.keyName,
+    required this.child
+  });
+
+  final String keyName;
+  final Widget child;
+
+  @override
+  State<AnimatedOpacityWidget> createState() => _AnimatedOpacityWidgetState();
+}
+
+class _AnimatedOpacityWidgetState extends State<AnimatedOpacityWidget> {
+
+  bool _isVisible = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return VisibilityDetector(
+      key: Key(widget.keyName),
+      onVisibilityChanged: (info) {
+        if(info.visibleFraction > 0.5){
+          setState(() {
+            _isVisible = true;
+          });
+        }
+      },
+      child: AnimatedOpacity(
+        opacity: (_isVisible)? 1 : 0,
+        duration: Duration(milliseconds: 400),
+        curve: Curves.easeOut,
+        child: AnimatedSlide(
+          offset: (_isVisible)? Offset.zero : Offset(0, 0.1),
+          duration: Duration(milliseconds: 400),
+          child: widget.child
+        ),
+      ),
+    );
+  }
+}
+
+class ParagrgaphWithTitle extends StatelessWidget {
+  const ParagrgaphWithTitle({
+    super.key,
+    required this.title,
+    required this.text,
+  });
+
+  final String title;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 10),
+          Text(text),
+        ],
+      ),
     );
   }
 }

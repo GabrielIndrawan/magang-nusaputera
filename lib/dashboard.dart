@@ -22,7 +22,7 @@ class _DashboardPageState extends State<DashboardPage> {
               child: Text("Options" , style: TextStyle(color: Colors.blue, fontSize: 25),)
             ),
             CustomDrawerButton(text: "Description", function: (){
-              
+              Navigator.pushReplacementNamed(context, "dashboard");
             }),
             CustomDrawerButton(text: "Login admin", function: (){
 
@@ -33,7 +33,110 @@ class _DashboardPageState extends State<DashboardPage> {
           ],
         ),
       ),
-      body: ListView(),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: Text(
+                "Sambutan kepala sekolah",
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+            ),
+            Center(
+              child: AnimatedOpacityWidget(
+                keyName: "gambar sambutan",
+                child: Image(
+                  image: AssetImage("assets/images/Penyambutan kepala sekolah.png"),
+                  height: 250,
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: AnimatedOpacityWidget(
+                keyName: "teks sambutan",
+                child: Container(
+                  padding: EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[400],
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 6,
+                      offset: Offset(0, 2),
+                    )],
+                  ),
+                  child: Text(
+                    "Selamat datang di official aplikasi SMK Nusaputera 1. Aplikasi baru dihadirkan untuk memberikan ruang yang lebih baik berkenaan dengan kegiatan, prestasi, dan berbagai informasi tentang SMK Nusaputera 1 Semarang.",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontFamily: "Roboto",
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: AnimatedOpacityWidget(
+                keyName: "Jurusan", 
+                child: Text(
+                  "Jurusan",
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                )
+              ),
+            ),
+            AnimatedOpacityWidget(
+              keyName: "tkj png",
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image(
+                    fit: BoxFit.cover,
+                    image: AssetImage("assets/images/tkj.png"),
+                    width: 200,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
+            AnimatedOpacityWidget(
+              keyName: "tkj paragraf", 
+              child: ParagrgaphWithTitle(
+                title: "Teknik Komputer dan Jaringan (TKJ)",
+                text: ""
+              )
+            ),
+            SizedBox(height: 10),
+            AnimatedOpacityWidget(
+              keyName: "multimedia png",
+              child: Center(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image(
+                    fit: BoxFit.cover,
+                    image: AssetImage("assets/images/multimedia.png"),
+                    width: 200,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
+            AnimatedOpacityWidget(
+              keyName: "tkj paragraf", 
+              child: ParagrgaphWithTitle(
+                title: "Teknik Komputer dan Jaringan (TKJ)",
+                text: ""
+              )
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
+

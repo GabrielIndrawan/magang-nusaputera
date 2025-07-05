@@ -1,5 +1,7 @@
 import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/about_text.dart';
+import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/denah.dart';
 import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/logo.dart';
+import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/organisasi.dart';
 import 'package:aplikasi_smk_nusaputera_1/widgets/widgets.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -20,9 +22,9 @@ class _DescriptionPageState extends State<DescriptionPage> {
       case "Tentang kami":
         return AboutText();
       case "Organisasi":
-        return Text("Organisasi");
+        return Organisasi();
       case "Denah":
-        return Text("Denah");
+        return Denah();
       case "Logo":
         return Logo();
       default:
@@ -42,7 +44,7 @@ class _DescriptionPageState extends State<DescriptionPage> {
               child: Text("Options" , style: TextStyle(color: Colors.blue, fontSize: 25),)
             ),
             CustomDrawerButton(text: "Description", function: (){
-              
+              Navigator.pushReplacementNamed(context, "dashboard");
             }),
             CustomDrawerButton(text: "Login admin", function: (){
 
@@ -80,7 +82,7 @@ class _DescriptionPageState extends State<DescriptionPage> {
                     color: Colors.white,
                   ),
                 ),
-                items: ['Tentang kami','Organisasi','Denah','Logo'].map((item) {
+                items: ['Tentang kami','Organisasi','Denah','Logo','visi misi'].map((item) {
                   return DropdownMenuItem(
                     value: item,
                     child: Text(item, style: TextStyle(color: Colors.blue),),
