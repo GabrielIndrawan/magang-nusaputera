@@ -108,7 +108,7 @@ class _DashboardPageState extends State<DashboardPage> {
               keyName: "tkj paragraf", 
               child: ParagrgaphWithTitle(
                 title: "Teknik Komputer dan Jaringan (TKJ)",
-                text: ""
+                text: "TKJ Adalah singkatan dari Teknik Komputer Jaringan. TKJ merupakan sebuah kejuruan yang mempelajari tentang cara merakit komputer, mengenal dan mempelajari komponen hardware apa saja yang ada di dalam komputer, merakit komputer serta fokus mempelajari jaringan dasar."
               )
             ),
             SizedBox(height: 10),
@@ -127,10 +127,10 @@ class _DashboardPageState extends State<DashboardPage> {
             ),
             SizedBox(height: 10),
             AnimatedOpacityWidget(
-              keyName: "tkj paragraf", 
+              keyName: "multimedia paragraf", 
               child: ParagrgaphWithTitle(
-                title: "Teknik Komputer dan Jaringan (TKJ)",
-                text: ""
+                title: "Multimedia",
+                text: "Jurusan Multimedia adalah salah satu jurusan di SMK yang mempelajari tentang penggunaan komputer. Belajar multimedia di SMK berarti kita belajar bagaimana menyajikan data dalam bentuk suara, animasi, teks, gambar, maupun video."
               )
             ),
           ],
