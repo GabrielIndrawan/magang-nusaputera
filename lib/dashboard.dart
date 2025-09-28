@@ -41,7 +41,7 @@ class _DashboardPageState extends State<DashboardPage> {
               padding: const EdgeInsets.all(10.0),
               child: Text(
                 "Sambutan kepala sekolah",
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.blue),
               ),
             ),
             Center(
@@ -58,19 +58,17 @@ class _DashboardPageState extends State<DashboardPage> {
               padding: const EdgeInsets.all(10.0),
               child: AnimatedOpacityWidget(
                 keyName: "teks sambutan",
-                child: Container(
-                  padding: EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[400],
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [BoxShadow(
-                      color: Colors.black26,
-                      blurRadius: 6,
-                      offset: Offset(0, 2),
-                    )],
-                  ),
+                showHeight: 0.4,
+                child: GreyBox(
                   child: Text(
-                    "Selamat datang di official aplikasi SMK Nusaputera 1. Aplikasi baru dihadirkan untuk memberikan ruang yang lebih baik berkenaan dengan kegiatan, prestasi, dan berbagai informasi tentang SMK Nusaputera 1 Semarang.",
+                    """Selamat datang di official aplikasi SMK Nusaputera 1. Aplikasi baru dihadirkan untuk memberikan ruang yang lebih baik berkenaan dengan kegiatan, prestasi, dan berbagai informasi tentang SMK Nusaputera 1 Semarang.
+
+Belajar multimedia di SMK berarti kita belajar bagaimana menyajikan data dalam bentuk suara, animasi, teks, gambar, maupun video. Website baru ini diharapkan menjadi symbol yang merefleksikan semangat civitas academic untuk mewujudkan cita-cita bersama yaitu menjadikan SMK Nusaputera 1 sebagai sekolah rujukan Teknologi Informasi (IT is Us).
+
+Kehadiran website baru ini juga diharapkan bisa menjadi media sekolah dalam memberikan informasi yang efektif dan efisien kepada stake holders (pemangku kepentingan : siswa, orang tua, Dinas, IDUKA, dan masyarakat lebih luas).
+
+Hal ini selaras dengan semangat era teknologi di mana ketersediaan informasi tidak boleh terbatas oleh ruang dan waktu Akhirnya, semoga hadirnya website baru ini bisa menjadi penjembatan yang baik antara SMK Nusaputera 1 dan seluruh lapisan masyarakat. Salam SMK Bisa SMK Hebat!
+                    """,
                     style: TextStyle(
                       fontSize: 16,
                       fontFamily: "Roboto",
@@ -86,7 +84,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 keyName: "Jurusan", 
                 child: Text(
                   "Jurusan",
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.blue),
                 )
               ),
             ),
@@ -104,12 +102,17 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ),
             SizedBox(height: 10),
-            AnimatedOpacityWidget(
-              keyName: "tkj paragraf", 
-              child: ParagrgaphWithTitle(
-                title: "Teknik Komputer dan Jaringan (TKJ)",
-                text: "TKJ Adalah singkatan dari Teknik Komputer Jaringan. TKJ merupakan sebuah kejuruan yang mempelajari tentang cara merakit komputer, mengenal dan mempelajari komponen hardware apa saja yang ada di dalam komputer, merakit komputer serta fokus mempelajari jaringan dasar."
-              )
+            Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: AnimatedOpacityWidget(
+                keyName: "tkj paragraf", 
+                child: GreyBox(
+                  child: ParagrgaphWithTitle(
+                    title: "Teknik Komputer dan Jaringan (TKJ)",
+                    text: "TKJ Adalah singkatan dari Teknik Komputer Jaringan. TKJ merupakan sebuah kejuruan yang mempelajari tentang cara merakit komputer, mengenal dan mempelajari komponen hardware apa saja yang ada di dalam komputer, merakit komputer serta fokus mempelajari jaringan dasar."
+                  ),
+                )
+              ),
             ),
             SizedBox(height: 10),
             AnimatedOpacityWidget(
@@ -126,12 +129,17 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ),
             SizedBox(height: 10),
-            AnimatedOpacityWidget(
-              keyName: "multimedia paragraf", 
-              child: ParagrgaphWithTitle(
-                title: "Multimedia",
-                text: "Jurusan Multimedia adalah salah satu jurusan di SMK yang mempelajari tentang penggunaan komputer. Belajar multimedia di SMK berarti kita belajar bagaimana menyajikan data dalam bentuk suara, animasi, teks, gambar, maupun video."
-              )
+            Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: AnimatedOpacityWidget(
+                keyName: "multimedia paragraf", 
+                child: GreyBox(
+                  child: ParagrgaphWithTitle(
+                    title: "Multimedia",
+                    text: "Jurusan Multimedia adalah salah satu jurusan di SMK yang mempelajari tentang penggunaan komputer."
+                  ),
+                )
+              ),
             ),
           ],
         ),
@@ -139,4 +147,3 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 }
-

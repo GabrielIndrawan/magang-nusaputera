@@ -55,16 +55,17 @@ class CustomDrawerButton extends StatelessWidget {
   }
 }
 
-// ignore: must_be_immutable
 class AnimatedOpacityWidget extends StatefulWidget {
   const AnimatedOpacityWidget({
     super.key,
     required this.keyName,
-    required this.child
+    required this.child,
+    this.showHeight
   });
 
   final String keyName;
   final Widget child;
+  final double? showHeight;
 
   @override
   State<AnimatedOpacityWidget> createState() => _AnimatedOpacityWidgetState();
@@ -79,7 +80,7 @@ class _AnimatedOpacityWidgetState extends State<AnimatedOpacityWidget> {
     return VisibilityDetector(
       key: Key(widget.keyName),
       onVisibilityChanged: (info) {
-        if(info.visibleFraction > 0.5){
+        if(info.visibleFraction > (widget.showHeight ?? 0.5)){
           setState(() {
             _isVisible = true;
           });
@@ -103,11 +104,11 @@ class ParagrgaphWithTitle extends StatelessWidget {
   const ParagrgaphWithTitle({
     super.key,
     required this.title,
-    required this.text,
+    this.text,
   });
 
   final String title;
-  final String text;
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
@@ -118,12 +119,72 @@ class ParagrgaphWithTitle extends StatelessWidget {
         children: [
           Text(
             title,
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.blue),
           ),
           SizedBox(height: 10),
-          Text(text),
+          Text(text ?? ""),
         ],
       ),
+    );
+  }
+}
+
+class GreyBox extends StatelessWidget {
+
+  final Widget? child;
+
+  const GreyBox({
+    super.key, this.child
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.grey[400],
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: [BoxShadow(
+          color: Colors.black26,
+          blurRadius: 6,
+          offset: Offset(0, 2),
+        )],
+      ),
+      child: child
+    );
+  }
+}
+
+class ImageWithGreyBox extends StatelessWidget {
+  const ImageWithGreyBox({
+    super.key,
+    required this.title,
+    this.imagePath
+  });
+
+  final String title;
+  final String? imagePath;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Image(
+            fit: BoxFit.cover,
+            image: AssetImage(imagePath ?? "assets/images/guru/unavailable.png"),
+            width: 200,
+          ),
+        ),
+        SizedBox(height: 10),
+        GreyBox(
+          child: Text(
+            title,
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+          ),
+        )
+      ],
     );
   }
 }

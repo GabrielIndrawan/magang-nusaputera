@@ -1,7 +1,11 @@
 import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/about_text.dart';
 import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/denah.dart';
+import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/ekstrakurikuler.dart';
+import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/fasilitas.dart';
+import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/guru.dart';
 import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/logo.dart';
 import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/organisasi.dart';
+import 'package:aplikasi_smk_nusaputera_1/widgets/about_page/staff.dart';
 import 'package:aplikasi_smk_nusaputera_1/widgets/widgets.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +21,8 @@ class _DescriptionPageState extends State<DescriptionPage> {
 
   String selectedValue = "Tentang kami";
 
+  List options = ['Tentang kami','Organisasi','Denah','Logo','Visi Misi','Ekstrakurikuler','Staff','Guru','Fasilitas'];
+
   Widget getSelectedWidget(String selectedValue) {
     switch (selectedValue) {
       case "Tentang kami":
@@ -27,6 +33,14 @@ class _DescriptionPageState extends State<DescriptionPage> {
         return Denah();
       case "Logo":
         return Logo();
+      case "Fasilitas":
+        return FasilitasPage();
+      case "Guru":
+        return GuruPage();
+      case "Staff":
+        return StaffPage();
+      case "Ekstrakurikuler":
+        return EkstrakurikulerPage();
       default:
         return AboutText();
     }
@@ -82,7 +96,7 @@ class _DescriptionPageState extends State<DescriptionPage> {
                     color: Colors.white,
                   ),
                 ),
-                items: ['Tentang kami','Organisasi','Denah','Logo','visi misi'].map((item) {
+                items: options.map((item) {
                   return DropdownMenuItem(
                     value: item,
                     child: Text(item, style: TextStyle(color: Colors.blue),),
