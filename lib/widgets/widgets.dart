@@ -159,11 +159,14 @@ class ImageWithGreyBox extends StatelessWidget {
   const ImageWithGreyBox({
     super.key,
     required this.title,
-    this.imagePath
+    this.imagePath,
+    this.imageWidth,
+    this.imageHeight
   });
 
   final String title;
   final String? imagePath;
+  final double? imageWidth, imageHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -172,9 +175,9 @@ class ImageWithGreyBox extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: Image(
-            fit: BoxFit.cover,
             image: AssetImage(imagePath ?? "assets/images/guru/unavailable.png"),
-            width: 200,
+            width: imageWidth ?? 200,
+            height: imageHeight ?? 125,
           ),
         ),
         SizedBox(height: 10),

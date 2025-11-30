@@ -6,14 +6,13 @@ class GuruPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 400,
+    return Expanded(
       child: GridView.count(
         crossAxisCount: 2,
         crossAxisSpacing: 10,
-        padding: const EdgeInsets.all(10),
+        childAspectRatio: 0.7,
         children: [
-          ImageWithGreyBox(title: "Adinda Erdiana, S.Pd"),
+          Expanded(child: ImageWithGreyBox(title: "Adinda Erdiana, S.Pd")),
           ImageWithGreyBox(title: "Amanda Geraldine M., B.Ed", imagePath: "assets/images/guru/Amanda Geraldine M., B.Ed.jpg"),
           ImageWithGreyBox(title: "Ana Elisabet Dumauli Pasaribu, S.Psi"),
           ImageWithGreyBox(title: "Annis Analekta Tyarsavira, S.Ds"),
@@ -23,13 +22,8 @@ class GuruPage extends StatelessWidget {
           ImageWithGreyBox(title: "Drs. Ariawan Sudagijono, M.Kom.", imagePath: "assets/images/guru/Ariawan.jpg"),
           ImageWithGreyBox(title: "Ester Try Lestari Silalahi, S.Pd", imagePath: "assets/images/guru/Ester Try Lestari Silalahi.png"),
           ImageWithGreyBox(title: "Joko Riyanto, S.Kom., M.M.", imagePath: "assets/images/guru/Joko Riyanto.png"),
-          ImageWithGreyBox(title: "Maha Lashmi CH., S.Pd.", imagePath: "assets/images/guru/Maha Lashmi.png"),
-          ImageWithGreyBox(title: "Marlina Nur Indriani", imagePath: "assets/images/guru/MArlina Nur Indriani.jpg"),
-          ImageWithGreyBox(title: "Cucu Tri Eka Yuliana, S.Kom", imagePath: "assets/images/guru/Cucu Tri Eka Yuliana.jpg"),
-          ImageWithGreyBox(title: "Drs. Ariawan Sudagijono, M.Kom.", imagePath: "assets/images/guru/Ariawan.jpg"),
-          ImageWithGreyBox(title: "Ester Try Lestari Silalahi, S.Pd", imagePath: "assets/images/guru/Ester Try Lestari Silalahi.png"),
-          ImageWithGreyBox(title: "Joko Riyanto, S.Kom., M.M.", imagePath: "assets/images/guru/Joko Riyanto.png"),
           ImageWithGreyBox(title: "Maha Lashmi CH., S.Pd.", imagePath: "assets/images/guru/Maha Lashmi.jpg"),
+          ImageWithGreyBox(title: "Marlina Nur Indriani", imagePath: "assets/images/guru/Marlina Nur Indriani.jpg"),
           ImageWithGreyBox(title: "Melinda Safitri S.Kom", imagePath: "assets/images/guru/Melinda Safitri.jpg"),
           ImageWithGreyBox(title: "Nining Tri Palupi, S.Pd., M.Pd.", imagePath: "assets/images/guru/Nining Tri Palupi.jpg"),
           ImageWithGreyBox(title: "Robertus Panca Aditya, S.Kom.", imagePath: "assets/images/guru/Aditya.jpg"),

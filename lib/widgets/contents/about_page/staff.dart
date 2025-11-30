@@ -7,7 +7,7 @@ class StaffPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 400,
+      height: MediaQuery.heightOf(context)-200,
       child: SingleChildScrollView(
         child: Column(
           spacing: 25,
@@ -16,8 +16,8 @@ class StaffPage extends StatelessWidget {
               padding: const EdgeInsets.only(top: 5),
               child: Text("Staff", style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold, color: Colors.blue),),
             ),
-            ImageWithGreyBox(title: "Vincent Sam Yolando", imagePath: "assets/images/staff/Vincent Sam Yolando.jpg"),
-            ImageWithGreyBox(title: "Priskila Narulitasari", imagePath: "assets/images/staff/Priskila Narulitasari.jpg"),
+            Center(child: ImageWithGreyBox(title: "Vincent Sam Yolando", imagePath: "assets/images/staff/Vincent Sam Yolando.jpg", imageWidth: 300,)),
+            Center(child: ImageWithGreyBox(title: "Priskila Narulitasari", imagePath: "assets/images/staff/Priskila Narulitasari.jpg", imageWidth: 300,)),
           ],
         ),
       ),
